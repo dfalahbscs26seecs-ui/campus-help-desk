@@ -25,14 +25,18 @@ def main():
     available_mb = available_gb * 1024
     estimated_seconds = (total_mb * 8) / speed_mbps
     remaining_mb = available_mb - total_mb
+    usage_percent = (total_mb / available_mb) * 100
 
     print("\n--- Results ---")
     print(f"Total backup size: {total_mb:.2f} MB ({total_mb / 1024:.2f} GB)")
     print(f"Available storage: {available_mb:.2f} MB ({available_gb:.2f} GB)")
+    print(f"Storage used: {usage_percent:.1f}%")
     print(f"Estimated time: {estimated_seconds:.2f} seconds ({estimated_seconds / 60:.2f} minutes)")
 
     if total_mb <= available_mb:
         print(f"Status: FITS. Remaining space: {remaining_mb:.2f} MB ({remaining_mb / 1024:.2f} GB)")
+        if usage_percent >= 80:
+            print("WARNING: Low storage space (80% or more used). Consider freeing up space.")
     else:
         print(f"Status: DOES NOT FIT. Shortage: {abs(remaining_mb):.2f} MB ({abs(remaining_mb) / 1024:.2f} GB)")
 
